@@ -1,0 +1,21 @@
+services:
+  keycloak:
+    image: quay.io/keycloak/keycloak:26.8.2
+    command: ["start-dev", "--import-realm"]
+    environment:
+      KC_BOOTSTRAP_ADMIN_USERNAME: admin
+      KC_BOOTSTRAP_ADMIN_PASSWORD: admin
+    ports:
+      - "127.0.0.1:8080:8080"
+    volumes:
+      - type: bind
+        source: ./target/email-domain-authenticator.jar
+        target: /opt/keycloak/providers/email-domain-authenticator.jar
+        read_only: true
+        bind:
+          create_host_path: false
+      - ./docker:/opt/keycloak/data/import:ro
+      - keycloak-data:/opt/keycloak/data
+
+volumes:
+  keycloak-data:

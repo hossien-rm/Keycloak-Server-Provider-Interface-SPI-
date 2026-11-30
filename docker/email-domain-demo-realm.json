@@ -1,0 +1,91 @@
+{
+  "realm": "email-domain-demo",
+  "enabled": true,
+  "registrationAllowed": false,
+  "resetPasswordAllowed": false,
+  "browserFlow": "browser-email-domain",
+  "authenticatorConfig": [
+    {
+      "alias": "blocked-email-domain",
+      "config": { "blocked-domain": "block.com" }
+    }
+  ],
+  "authenticationFlows": [
+    {
+      "alias": "browser-email-domain",
+      "description": "Identify the user, then check their email domain.",
+      "providerId": "basic-flow",
+      "topLevel": true,
+      "builtIn": false,
+      "authenticationExecutions": [
+        {
+          "flowAlias": "identify-user",
+          "authenticatorFlow": true,
+          "requirement": "REQUIRED",
+          "priority": 10
+        },
+        {
+          "authenticator": "email-domain-authenticator",
+          "authenticatorConfig": "blocked-email-domain",
+          "authenticatorFlow": false,
+          "requirement": "REQUIRED",
+          "priority": 20
+        }
+      ]
+    },
+    {
+      "alias": "identify-user",
+      "providerId": "basic-flow",
+      "topLevel": false,
+      "builtIn": false,
+      "authenticationExecutions": [
+        {
+          "authenticator": "auth-cookie",
+          "authenticatorFlow": false,
+          "requirement": "ALTERNATIVE",
+          "priority": 10
+        },
+        {
+          "flowAlias": "login-form",
+          "authenticatorFlow": true,
+          "requirement": "ALTERNATIVE",
+          "priority": 20
+        }
+      ]
+    },
+    {
+      "alias": "login-form",
+      "providerId": "basic-flow",
+      "topLevel": false,
+      "builtIn": false,
+      "authenticationExecutions": [
+        {
+          "authenticator": "auth-username-password-form",
+          "authenticatorFlow": false,
+          "requirement": "REQUIRED",
+          "priority": 10
+        }
+      ]
+    }
+  ],
+  "users": [
+    {
+      "username": "blocked",
+      "enabled": true,
+      "email": "blocked@block.com",
+      "emailVerified": true,
+      "firstName": "Blocked",
+      "lastName": "User",
+      "credentials": [{ "type": "password", "value": "Demo-password-123", "temporary": false }]
+    },
+    {
+      "username": "allowed",
+      "enabled": true,
+      "email": "allowed@example.com",
+      "emailVerified": true,
+      "firstName": "Allowed",
+      "lastName": "User",
+      "credentials": [{ "type": "password", "value": "Demo-password-123", "temporary": false }]
+    }
+  ]
+}
