@@ -75,8 +75,8 @@
       "email": "blocked@block.com",
       "emailVerified": true,
       "firstName": "Blocked",
-      "lastName": "User",
-      "credentials": [{ "type": "password", "value": "Demo-password-123", "temporary": false }]
+      "lastName": "lastname",
+      "credentials": [{ "type": "password", "value": "123", "temporary": false }]
     },
     {
       "username": "allowed",
@@ -85,7 +85,7 @@
       "emailVerified": true,
       "firstName": "Allowed",
       "lastName": "User",
-      "credentials": [{ "type": "password", "value": "Demo-password-123", "temporary": false }]
+      "credentials": [{ "type": "password", "value": "123", "temporary": false }]
     }
   ]
 }
