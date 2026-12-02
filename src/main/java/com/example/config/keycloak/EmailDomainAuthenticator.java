@@ -10,7 +10,7 @@ import org.keycloak.models.RealmModel;
 import org.keycloak.models.UserModel;
 
 public final class EmailDomainAuthenticator implements Authenticator {
-    public static final String BLOCKED_DOMAIN = "blocked-domain";
+    public static final String BLOCKED_DOMAIN = "block.com";
 
     @Override
     public void authenticate(AuthenticationFlowContext context) {
