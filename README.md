@@ -24,11 +24,6 @@ docker compose logs -f keycloak
 
 The build creates `target/email-domain-authenticator.jar`. Compose mounts this file read-only at `/opt/keycloak/providers/email-domain-authenticator.jar`. Build before starting Docker; Compose intentionally fails if the JAR is missing. `start-dev` discovers the provider at startup. No Spring Boot application or executable/fat JAR is needed; Keycloak supplies the SPI dependencies.
 
-This Compose setup does not import a realm JSON file. Create the realm, users, flow, and authenticator configuration from the Admin Console using the steps below.
-
-The file `docker/email-domain-demo-realm.json` is a reference only; Compose does not mount or import it. Existing realms and users remain in the named volume after a restart. If you previously imported the demo, select the existing realm and edit its users and flow instead of creating duplicates.
-
-
 ## Test in the browser
 
 1. Open `http://localhost:8080/realms/email-domain-demo/account/` in a browser.
